@@ -7,8 +7,19 @@ function calculaMedia () {
 
   let media = (nota1 + nota2 + nota3) / 3;
 
-  document.getElementById("resultado").innerText = nome + " | Média " + media.toFixed(1);
+  let situacao;
+
+  if (media >= 7) {
+    situacao = "Aprovado";
+  } else if (media >= 5) {
+    situacao = "Recuperacao";
+  } else {
+    situacao = "Reprovado";
+  }
+
+  document.getElementById("resultado").innerText = nome + " | Media " + media.toFixed(1) + " | " + situacao;
 
 }
 
 document.getElementById("btn-calcular").addEventListener("click", calculaMedia);
+
